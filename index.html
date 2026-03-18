@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunicación en Sistemas Distribuidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ FONDO ░░ -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand" data-page="home">
+      <div class="nav-brand-icon">🌐</div>
+      <div>
+        <div class="nav-brand-text">SisDist</div>
+        <div class="nav-brand-sub">Comunicación</div>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="intro">01 Intro</a></li>
+      <li><a href="#" data-page="conceptos">02 Conceptos</a></li>
+      <li><a href="#" data-page="modelos">03 Modelos</a></li>
+      <li><a href="#" data-page="tipos">04 Tipos</a></li>
+      <li><a href="#" data-page="osi">05 OSI</a></li>
+      <li><a href="#" data-page="ventajas">06 Pros/Cons</a></li>
+      <li><a href="#" data-page="serial">07 Serial.</a></li>
+      <li><a href="#" data-page="fallos">08 Fallos</a></li>
+      <li><a href="#" data-page="herramientas">09 Código</a></li>
+      <li><a href="#" data-page="examen">10 Examen</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+      <button class="nav-menu-btn" id="menuBtn" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ░░ PROGRESS BAR ░░ -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ░░ PÁGINA CONTAINER ░░ -->
+  <main id="appRoot">
+
+    <!-- ══════════════════════════════════════════
+         PAGE: HOME (hero)
+    ══════════════════════════════════════════ -->
+    <section class="page active" id="page-home">
+      <div class="hero-wrap">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Sistemas Distribuidos · Redes · Protocolos
+          </div>
+          <h1 class="hero-title">
+            Comunicación en<br>
+            <span class="gradient">Sistemas Distribuidos</span>
+          </h1>
+          <p class="hero-sub">
+            Guía visual completa sobre cómo los nodos de un sistema distribuido
+            intercambian información sin memoria compartida, usando mensajes,
+            protocolos y mecanismos de sincronización.
+          </p>
+          <div class="hero-pills">
+            <span class="pill"><span class="pill-icon">📡</span> Sin memoria compartida</span>
+            <span class="pill"><span class="pill-icon">✉️</span> Paso de mensajes</span>
+            <span class="pill"><span class="pill-icon">🔗</span> Protocolos</span>
+            <span class="pill"><span class="pill-icon">⚡</span> Transparencia</span>
+            <span class="pill"><span class="pill-icon">🛡️</span> Tolerancia a fallos</span>
+          </div>
+          <div class="hero-nav-grid">
+            <button class="hero-nav-btn" data-page="intro">
+              <span class="hnb-num">01</span>
+              <span class="hnb-label">Introducción</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="conceptos">
+              <span class="hnb-num">02</span>
+              <span class="hnb-label">Conceptos</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="modelos">
+              <span class="hnb-num">03</span>
+              <span class="hnb-label">Modelos</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="tipos">
+              <span class="hnb-num">04</span>
+              <span class="hnb-label">Tipos Comunicación</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="osi">
+              <span class="hnb-num">05</span>
+              <span class="hnb-label">Modelo OSI</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="ventajas">
+              <span class="hnb-num">06</span>
+              <span class="hnb-label">Ventajas/Desventajas</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="serial">
+              <span class="hnb-num">07</span>
+              <span class="hnb-label">Serialización</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="fallos">
+              <span class="hnb-num">08</span>
+              <span class="hnb-label">Tolerancia a Fallos</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn" data-page="herramientas">
+              <span class="hnb-num">09</span>
+              <span class="hnb-label">Código / Herramientas</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+            <button class="hero-nav-btn accent" data-page="examen">
+              <span class="hnb-num">10</span>
+              <span class="hnb-label">Consejos de Examen</span>
+              <span class="hnb-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 1: INTRODUCCIÓN
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-intro">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">01 · Introducción</div>
+          <h2 class="section-title">¿Qué es la comunicación en<br><span>sistemas distribuidos</span>?</h2>
+          <p class="section-desc">En un sistema distribuido, los procesos se ejecutan en nodos distintos que <strong>no comparten memoria física</strong>. La única forma de coordinarse es mediante el intercambio explícito de mensajes a través de una red.</p>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Definición clave:</strong> Un sistema distribuido es aquel en el que los componentes hardware y software de computadoras en red se comunican y coordinan sus acciones solo mediante el <strong>paso de mensajes</strong>.
+        </div>
+
+        <div class="info-blocks">
+          <div class="info-block anim-child" style="--d:0s">
+            <div class="info-block-icon">🚫</div>
+            <div class="info-block-title">Sin memoria compartida</div>
+            <div class="info-block-text">Cada nodo tiene su propio espacio de memoria. No existe RAM global. Los datos se transfieren explícitamente por la red.</div>
+          </div>
+          <div class="info-block anim-child" style="--d:.08s">
+            <div class="info-block-icon">✉️</div>
+            <div class="info-block-title">Paso de mensajes</div>
+            <div class="info-block-text">Los procesos intercambian paquetes de datos estructurados mediante primitivas como send() y receive().</div>
+          </div>
+          <div class="info-block anim-child" style="--d:.16s">
+            <div class="info-block-icon">📋</div>
+            <div class="info-block-title">Protocolos</div>
+            <div class="info-block-text">Reglas que definen formato, orden, sincronización y manejo de errores en la comunicación entre procesos.</div>
+          </div>
+          <div class="info-block anim-child" style="--d:.24s">
+            <div class="info-block-icon">🎭</div>
+            <div class="info-block-title">Transparencia</div>
+            <div class="info-block-text">El sistema oculta la complejidad de la red al programador: acceso, ubicación, migración y replicación transparentes.</div>
+          </div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="home">← Inicio</button>
+          <button class="page-nav-btn" data-page="conceptos">Conceptos Fundamentales →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 2: CONCEPTOS FUNDAMENTALES
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-conceptos">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">02 · Fundamentos</div>
+          <h2 class="section-title">Conceptos <span>Fundamentales</span></h2>
+          <p class="section-desc">Los pilares teóricos sobre los que se construye toda comunicación entre procesos distribuidos.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card anim-child" style="--d:0s">
+            <div class="card-icon blue">🌍</div>
+            <div class="card-title">Sistema Distribuido</div>
+            <div class="card-body">Colección de computadoras independientes que aparentan ser un único sistema coherente. Los fallos parciales son posibles y deben manejarse explícitamente.</div>
+          </div>
+          <div class="card anim-child" style="--d:.08s">
+            <div class="card-icon cyan">🎭</div>
+            <div class="card-title">Transparencia de Red</div>
+            <div class="card-body">Propiedad que oculta al usuario la distribución del sistema. Tipos: acceso, ubicación, migración, replicación, concurrencia y fallos.</div>
+          </div>
+          <div class="card anim-child" style="--d:.16s">
+            <div class="card-icon violet">📋</div>
+            <div class="card-title">Protocolos de Comunicación</div>
+            <div class="card-body">Conjunto de reglas que gobiernan el intercambio de mensajes: formato, secuencia, temporización, detección de errores y recuperación.</div>
+          </div>
+          <div class="card anim-child" style="--d:.24s">
+            <div class="card-icon green">📨</div>
+            <div class="card-title">Transferencia de Mensajes</div>
+            <div class="card-body">Mecanismo fundamental. Un proceso emisor serializa datos, los envía por la red y el receptor los deserializa. Puede ser síncrono o asíncrono.</div>
+          </div>
+          <div class="card anim-child" style="--d:.32s">
+            <div class="card-icon orange">⏱️</div>
+            <div class="card-title">Sincronización</div>
+            <div class="card-body">Coordinación temporal entre procesos distribuidos. Incluye relojes lógicos (Lamport), relojes vectoriales y algoritmos de sincronización de tiempo.</div>
+          </div>
+          <div class="card anim-child" style="--d:.40s">
+            <div class="card-icon blue">🔒</div>
+            <div class="card-title">Middleware</div>
+            <div class="card-body">Capa de software que abstrae la comunicación de red, ofreciendo APIs uniformes (RPC, MOM, CORBA) independientemente del sistema operativo subyacente.</div>
+          </div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="intro">← Introducción</button>
+          <button class="page-nav-btn" data-page="modelos">Modelos de Comunicación →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 3: MODELOS DE COMUNICACIÓN
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-modelos">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">03 · Modelos</div>
+          <h2 class="section-title">Modelos de <span>Comunicación</span></h2>
+          <p class="section-desc">Los cuatro paradigmas principales para organizar cómo los procesos distribuidos se intercambian información.</p>
+        </div>
+
+        <div class="table-wrap anim-child" style="--d:.05s">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Descripción</th>
+                <th>Acoplamiento</th>
+                <th>Uso típico</th>
+                <th>Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-blue">Cliente–Servidor</span></td>
+                <td>El cliente solicita servicios; el servidor los provee. Comunicación directa y bidireccional.</td>
+                <td>Fuerte</td>
+                <td>Web, bases de datos</td>
+                <td>HTTP, FTP, SMTP</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-cyan">Paso de Mensajes</span></td>
+                <td>Los procesos se envían mensajes explícitamente sin estado compartido. Base de MPI.</td>
+                <td>Débil</td>
+                <td>HPC, cómputo paralelo</td>
+                <td>MPI, sockets, ZeroMQ</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-violet">RPC / RMI</span></td>
+                <td>Llamada a procedimiento remoto que se ve como una llamada local. Abstrae la red.</td>
+                <td>Fuerte</td>
+                <td>Microservicios, APIs</td>
+                <td>gRPC, CORBA, Java RMI</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-green">Comunicación en Grupo</span></td>
+                <td>Un mensaje se entrega a múltiples procesos simultáneamente (multicast/broadcast).</td>
+                <td>Variable</td>
+                <td>Replicación, noticias</td>
+                <td>IP Multicast, Kafka</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:28px;">
+          <div class="card anim-child" style="--d:.1s">
+            <div class="card-icon blue">🖥️</div>
+            <div class="card-title">Cliente–Servidor</div>
+            <div class="card-body">El modelo más extendido. El cliente inicia siempre la comunicación; el servidor espera peticiones en un puerto conocido. Simple y bien comprendido, pero puede ser cuello de botella en el servidor.</div>
+          </div>
+          <div class="card anim-child" style="--d:.18s">
+            <div class="card-icon violet">🔗</div>
+            <div class="card-title">RPC — Llamada a Procedimiento Remoto</div>
+            <div class="card-body">El programador llama una función remota como si fuera local. El <em>stub cliente</em> empaqueta los parámetros (marshalling), los envía, el <em>stub servidor</em> los desempaqueta y ejecuta la función real.</div>
+          </div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="conceptos">← Conceptos</button>
+          <button class="page-nav-btn" data-page="tipos">Tipos de Comunicación →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 4: TIPOS DE COMUNICACIÓN
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-tipos">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">04 · Tipos</div>
+          <h2 class="section-title">Comunicación <span>Síncrona vs Asíncrona</span></h2>
+          <p class="section-desc">La elección impacta directamente el rendimiento, la complejidad y la tolerancia a fallos del sistema.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card anim-child" style="--d:0s">
+            <div class="compare-header sync">
+              <div class="compare-header-icon">⏸️</div>
+              <div>
+                <div class="compare-header-title">Sincrónica</div>
+                <div class="compare-header-sub">Bloqueante · Tiempo real</div>
+              </div>
+            </div>
+            <div class="compare-body">
+              <div class="compare-item"><div class="compare-item-dot sync-dot"></div>El emisor <strong>se bloquea</strong> hasta recibir respuesta del receptor.</div>
+              <div class="compare-item"><div class="compare-item-dot sync-dot"></div>Más simple de programar, flujo de control predecible.</div>
+              <div class="compare-item"><div class="compare-item-dot sync-dot"></div>Menor rendimiento si hay latencia de red alta.</div>
+              <div class="compare-item"><div class="compare-item-dot sync-dot"></div>Riesgo de deadlock si múltiples procesos se esperan mutuamente.</div>
+              <div class="compare-item"><div class="compare-item-dot sync-dot"></div>Ejemplo: llamada HTTP REST bloqueante, RPC síncrono.</div>
+            </div>
+          </div>
+
+          <div class="compare-card anim-child" style="--d:.1s">
+            <div class="compare-header async">
+              <div class="compare-header-icon">▶️</div>
+              <div>
+                <div class="compare-header-title">Asíncrona</div>
+                <div class="compare-header-sub">No bloqueante · Event-driven</div>
+              </div>
+            </div>
+            <div class="compare-body">
+              <div class="compare-item"><div class="compare-item-dot async-dot"></div>El emisor <strong>continúa ejecutando</strong> sin esperar respuesta.</div>
+              <div class="compare-item"><div class="compare-item-dot async-dot"></div>Mayor throughput y escalabilidad del sistema.</div>
+              <div class="compare-item"><div class="compare-item-dot async-dot"></div>Requiere callbacks, promesas o colas de mensajes.</div>
+              <div class="compare-item"><div class="compare-item-dot async-dot"></div>Más compleja: manejo de orden, duplicados y consistencia eventual.</div>
+              <div class="compare-item"><div class="compare-item-dot async-dot"></div>Ejemplo: Kafka, RabbitMQ, AJAX, Node.js event loop.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap anim-child" style="--d:.2s; margin-top:24px;">
+          <table>
+            <thead>
+              <tr><th>Aspecto</th><th>Síncrona</th><th>Asíncrona</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bloqueo del emisor</td><td>Sí</td><td>No</td></tr>
+              <tr><td>Complejidad</td><td>Baja</td><td>Alta</td></tr>
+              <tr><td>Escalabilidad</td><td>Limitada</td><td>Alta</td></tr>
+              <tr><td>Latencia percibida</td><td>Alta</td><td>Baja</td></tr>
+              <tr><td>Consistencia</td><td>Fuerte</td><td>Eventual</td></tr>
+              <tr><td>Tolerancia a fallos</td><td>Menor</td><td>Mayor</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="modelos">← Modelos</button>
+          <button class="page-nav-btn" data-page="osi">Modelo OSI →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 5: MODELO OSI
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-osi">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">05 · Modelo OSI</div>
+          <h2 class="section-title">Las 7 Capas del <span>Modelo OSI</span></h2>
+          <p class="section-desc">El modelo OSI organiza las funciones de red en 7 capas jerárquicas, cada una con responsabilidades bien definidas en los sistemas distribuidos.</p>
+        </div>
+
+        <div class="table-wrap anim-child" style="--d:.05s">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Capa</th>
+                <th>Función principal</th>
+                <th>Ejemplo en Sist. Distribuidos</th>
+                <th>Protocolo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="osi-num">7</span></td>
+                <td>Aplicación</td>
+                <td>Interfaz con el usuario y servicios de red</td>
+                <td>APIs REST, RPC, servicios web</td>
+                <td><span class="badge badge-blue">HTTP / gRPC</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">6</span></td>
+                <td>Presentación</td>
+                <td>Serialización, cifrado y compresión</td>
+                <td>Marshalling, JSON, XML, Protobuf</td>
+                <td><span class="badge badge-cyan">TLS / SSL</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">5</span></td>
+                <td>Sesión</td>
+                <td>Control de diálogos y sincronización</td>
+                <td>Sesiones de conexión en RPC</td>
+                <td><span class="badge badge-violet">RPC / NetBIOS</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">4</span></td>
+                <td>Transporte</td>
+                <td>Transmisión confiable extremo a extremo</td>
+                <td>Garantía de entrega de mensajes</td>
+                <td><span class="badge badge-green">TCP / UDP</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">3</span></td>
+                <td>Red</td>
+                <td>Enrutamiento lógico entre redes</td>
+                <td>Direccionamiento entre nodos dist.</td>
+                <td><span class="badge badge-orange">IP / OSPF</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">2</span></td>
+                <td>Enlace de datos</td>
+                <td>Transferencia confiable en enlace físico</td>
+                <td>Detección de errores en la red local</td>
+                <td><span class="badge badge-blue">Ethernet / Wi-Fi</span></td>
+              </tr>
+              <tr>
+                <td><span class="osi-num">1</span></td>
+                <td>Física</td>
+                <td>Transmisión de bits por el medio físico</td>
+                <td>Señales eléctricas u ópticas entre nodos</td>
+                <td><span class="badge badge-cyan">Cables / Fibra</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="tipos">← Tipos</button>
+          <button class="page-nav-btn" data-page="ventajas">Ventajas y Desventajas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 6: VENTAJAS Y DESVENTAJAS
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-ventajas">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">06 · Análisis</div>
+          <h2 class="section-title"><span>Ventajas</span> y Desventajas</h2>
+          <p class="section-desc">La comunicación entre procesos distribuidos ofrece grandes beneficios, pero también introduce retos significativos.</p>
+        </div>
+
+        <div class="pros-cons">
+          <div class="pros-card anim-child" style="--d:0s">
+            <div class="pros-cons-title"><span style="font-size:1.3rem;">✅</span> Ventajas</div>
+            <ul class="pros-list">
+              <li>Escalabilidad horizontal: agregar nodos aumenta la capacidad sin refactorizar el núcleo.</li>
+              <li>Tolerancia a fallos: si un nodo falla, los demás continúan gracias a replicación y redundancia.</li>
+              <li>Recursos compartidos: CPU, almacenamiento y servicios se comparten eficientemente entre múltiples clientes.</li>
+              <li>Transparencia geográfica: los datos y servicios pueden estar físicamente distribuidos y ser accesibles desde cualquier lugar.</li>
+              <li>Concurrencia: múltiples procesos se ejecutan simultáneamente, mejorando el throughput total.</li>
+              <li>Especialización de nodos: cada servidor puede optimizarse para su tarea específica.</li>
+            </ul>
+          </div>
+          <div class="cons-card anim-child" style="--d:.1s">
+            <div class="pros-cons-title"><span style="font-size:1.3rem;">⚠️</span> Desventajas</div>
+            <ul class="cons-list">
+              <li>Complejidad de diseño: coordinar procesos distribuidos requiere algoritmos sofisticados.</li>
+              <li>Latencia de red: la comunicación por red siempre es más lenta que llamadas locales.</li>
+              <li>Fallos parciales: un nodo puede fallar silenciosamente, corrompiendo el estado global.</li>
+              <li>Consistencia difícil: el Teorema CAP impide garantizar consistencia, disponibilidad y tolerancia simultáneamente.</li>
+              <li>Seguridad: la comunicación en red expone el sistema a ataques de intercepción y denegación de servicio.</li>
+              <li>Depuración compleja: los errores distribuidos y condiciones de carrera son difíciles de reproducir.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="osi">← Modelo OSI</button>
+          <button class="page-nav-btn" data-page="serial">Serialización →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 7: SERIALIZACIÓN Y MARSHALLING
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-serial">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">07 · Datos</div>
+          <h2 class="section-title">Serialización y <span>Marshalling</span></h2>
+          <p class="section-desc">Para enviar datos entre procesos en diferentes máquinas, deben convertirse a un formato transmisible por la red.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="marsh-card anim-child" style="--d:0s">
+            <div class="marsh-icon">📦</div>
+            <div class="card-title">Serialización</div>
+            <div class="card-body" style="text-align:left; margin-top:10px;">
+              Convierte un objeto o estructura en una <strong>secuencia de bytes</strong> que puede transmitirse. La operación inversa se llama <em>deserialización</em>.<br><br>
+              Formatos: <strong>JSON, XML, Protobuf, MessagePack, Avro</strong>.
+            </div>
+          </div>
+          <div class="marsh-card anim-child" style="--d:.08s">
+            <div class="marsh-icon">🔧</div>
+            <div class="card-title">Marshalling</div>
+            <div class="card-body" style="text-align:left; margin-top:10px;">
+              Proceso más amplio: incluye serialización más <strong>metadatos, tipos y conversión de endianness</strong> entre arquitecturas distintas, necesario para RPC.
+            </div>
+          </div>
+          <div class="marsh-card anim-child" style="--d:.16s">
+            <div class="marsh-icon">🔄</div>
+            <div class="card-title">Uso en RPC</div>
+            <div class="card-body" style="text-align:left; margin-top:10px;">
+              El <em>stub cliente</em> hace marshalling de los argumentos, los envía al servidor. El <em>stub servidor</em> hace unmarshalling, ejecuta la función y envía el resultado de vuelta.
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap anim-child" style="--d:.25s; margin-top:24px;">
+          <table>
+            <thead>
+              <tr><th>Aspecto</th><th>Serialización</th><th>Marshalling</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Alcance</td><td>Solo datos</td><td>Datos + metadatos + contexto</td></tr>
+              <tr><td>Objetivo</td><td>Almacenamiento / transmisión</td><td>Llamadas a procedimientos remotos</td></tr>
+              <tr><td>Conversión de tipos</td><td>No siempre</td><td>Sí, incluyendo endianness</td></tr>
+              <tr><td>Ejemplo</td><td>JSON.stringify(), pickle</td><td>Stubs RPC, NDR en DCOM</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="ventajas">← Ventajas</button>
+          <button class="page-nav-btn" data-page="fallos">Tolerancia a Fallos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 8: TOLERANCIA A FALLOS
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-fallos">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">08 · Resiliencia</div>
+          <h2 class="section-title">Tolerancia a <span>Fallos</span></h2>
+          <p class="section-desc">Los sistemas distribuidos deben operar correctamente incluso cuando algunos componentes fallan.</p>
+        </div>
+
+        <div class="fault-grid">
+          <div class="fault-card anim-child" style="--d:0s">
+            <div class="card-icon blue" style="margin-bottom:16px;">🔁</div>
+            <div class="card-title">Replicación</div>
+            <div class="card-body">Mantener copias idénticas de datos o servicios en múltiples nodos. Si uno falla, otro toma el control sin interrupción del servicio.</div>
+          </div>
+          <div class="fault-card anim-child" style="--d:.08s">
+            <div class="card-icon violet" style="margin-bottom:16px;">🤝</div>
+            <div class="card-title">Consenso Distribuido</div>
+            <div class="card-body">Algoritmos (Raft, Paxos) que permiten a los nodos acordar un valor único incluso si algunos fallan. Garantizan consistencia.</div>
+          </div>
+          <div class="fault-card anim-child" style="--d:.16s">
+            <div class="card-icon cyan" style="margin-bottom:16px;">✅</div>
+            <div class="card-title">TCP ACKs</div>
+            <div class="card-body">El protocolo TCP garantiza entrega confiable mediante acknowledgements. Si no llega confirmación, retransmite el paquete automáticamente.</div>
+          </div>
+          <div class="fault-card anim-child" style="--d:.24s">
+            <div class="card-icon green" style="margin-bottom:16px;">💾</div>
+            <div class="card-title">Checkpoints</div>
+            <div class="card-body">Guardar el estado del sistema periódicamente. En caso de fallo, se puede retroceder al último checkpoint válido y reiniciar desde ahí.</div>
+          </div>
+        </div>
+
+        <div class="highlight-box anim-child" style="--d:.35s; margin-top:24px;">
+          <strong>Teorema CAP (Brewer):</strong> En un sistema distribuido es imposible garantizar simultáneamente
+          <strong>Consistencia</strong> (todos los nodos ven el mismo dato), <strong>Disponibilidad</strong> (toda petición recibe respuesta) y
+          <strong>Tolerancia a particiones de red</strong>. Debes elegir dos de tres.
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="serial">← Serialización</button>
+          <button class="page-nav-btn" data-page="herramientas">Código y Herramientas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 9: HERRAMIENTAS Y CÓDIGO
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-herramientas">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">09 · Código</div>
+          <h2 class="section-title">Herramientas y <span>Ejemplos</span></h2>
+          <p class="section-desc">Implementación práctica de comunicación en sistemas distribuidos usando sockets TCP en Python.</p>
+        </div>
+
+        <div class="code-editor anim-child" style="--d:.05s">
+          <div class="code-editor-bar">
+            <div class="code-dot dot-red"></div>
+            <div class="code-dot dot-yellow"></div>
+            <div class="code-dot dot-green"></div>
+            <div class="code-editor-title">servidor_tcp.py</div>
+          </div>
+          <div class="code-body">
+<pre id="codeBlock"><span class="token-comment"># ============================================================</span>
+<span class="token-comment"># Servidor TCP simple en Python — Sistemas Distribuidos</span>
+<span class="token-comment"># ============================================================</span>
+
+<span class="token-keyword">import</span> <span class="token-variable">socket</span>
+
+<span class="token-comment"># Configuración del servidor</span>
+<span class="token-variable">HOST</span> <span class="token-operator">=</span> <span class="token-string">'0.0.0.0'</span>    <span class="token-comment"># Acepta conexiones de cualquier IP</span>
+<span class="token-variable">PORT</span> <span class="token-operator">=</span> <span class="token-number">65432</span>         <span class="token-comment"># Puerto de escucha</span>
+
+<span class="token-comment"># Crear socket TCP (AF_INET = IPv4, SOCK_STREAM = TCP)</span>
+<span class="token-variable">servidor</span> <span class="token-operator">=</span> <span class="token-function">socket</span>.<span class="token-function">socket</span>(<span class="token-variable">socket</span>.<span class="token-variable">AF_INET</span>, <span class="token-variable">socket</span>.<span class="token-variable">SOCK_STREAM</span>)
+
+<span class="token-comment"># Vincular socket a la dirección y puerto</span>
+<span class="token-variable">servidor</span>.<span class="token-function">bind</span>((<span class="token-variable">HOST</span>, <span class="token-variable">PORT</span>))
+
+<span class="token-comment"># Poner en modo escucha (máx. 5 conexiones en cola)</span>
+<span class="token-variable">servidor</span>.<span class="token-function">listen</span>(<span class="token-number">5</span>)
+<span class="token-function">print</span>(<span class="token-string">f"[*] Servidor escuchando en {HOST}:{PORT}"</span>)
+
+<span class="token-keyword">while</span> <span class="token-variable">True</span>:
+    <span class="token-comment"># Aceptar nueva conexión (bloqueante)</span>
+    <span class="token-variable">conn</span>, <span class="token-variable">addr</span> <span class="token-operator">=</span> <span class="token-variable">servidor</span>.<span class="token-function">accept</span>()
+    <span class="token-function">print</span>(<span class="token-string">f"[+] Conexión desde {addr}"</span>)
+
+    <span class="token-comment"># Recibir datos (hasta 1024 bytes)</span>
+    <span class="token-variable">data</span> <span class="token-operator">=</span> <span class="token-variable">conn</span>.<span class="token-function">recv</span>(<span class="token-number">1024</span>)
+    <span class="token-function">print</span>(<span class="token-string">f"[&lt;] Recibido: {data.decode()}"</span>)
+
+    <span class="token-comment"># Enviar respuesta al cliente</span>
+    <span class="token-variable">respuesta</span> <span class="token-operator">=</span> <span class="token-string">b"ACK: Mensaje recibido"</span>
+    <span class="token-variable">conn</span>.<span class="token-function">send</span>(<span class="token-variable">respuesta</span>)
+
+    <span class="token-comment"># Cerrar conexión actual</span>
+    <span class="token-variable">conn</span>.<span class="token-function">close</span>()</pre>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="card anim-child" style="--d:.15s">
+            <div class="card-icon cyan">🔌</div>
+            <div class="card-title">Sockets</div>
+            <div class="card-body">Abstracción de bajo nivel para comunicación de red. TCP garantiza entrega ordenada y confiable. UDP es más rápido pero sin garantías. Base de casi todo protocolo de red.</div>
+          </div>
+          <div class="card anim-child" style="--d:.23s">
+            <div class="card-icon violet">⚡</div>
+            <div class="card-title">MPI</div>
+            <div class="card-body">Message Passing Interface: estándar para paso de mensajes en HPC. Permite comunicación punto a punto, broadcast, scatter/gather entre procesos en un clúster.</div>
+          </div>
+          <div class="card anim-child" style="--d:.31s">
+            <div class="card-icon green">🔗</div>
+            <div class="card-title">gRPC</div>
+            <div class="card-body">RPC moderno de Google. Usa Protobuf y HTTP/2. Ideal para microservicios de alto rendimiento. Soporta streaming bidireccional y tipado estricto.</div>
+          </div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="fallos">← Fallos</button>
+          <button class="page-nav-btn" data-page="examen">Consejos de Examen →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 10: CONSEJOS PARA EXAMEN
+    ══════════════════════════════════════════ -->
+    <section class="page" id="page-examen">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="section-label">10 · Examen</div>
+          <h2 class="section-title">Consejos para <span>el Examen</span></h2>
+          <p class="section-desc">Los temas más importantes, definiciones clave y preguntas típicas que debes dominar.</p>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-card anim-child" style="--d:0s"><div class="tip-num">1</div><div class="tip-text"><strong>Síncrono vs Asíncrono:</strong> El emisor síncrono se bloquea esperando respuesta; el asíncrono no espera y continúa ejecutando.</div></div>
+          <div class="tip-card anim-child" style="--d:.05s"><div class="tip-num">2</div><div class="tip-text"><strong>Marshalling vs Serialización:</strong> Serialización convierte objetos a bytes; marshalling incluye además contexto y conversión de tipos para RPC.</div></div>
+          <div class="tip-card anim-child" style="--d:.10s"><div class="tip-num">3</div><div class="tip-text"><strong>Modelo OSI:</strong> Memoriza de arriba hacia abajo: Aplicación, Presentación, Sesión, Transporte, Red, Enlace, Física.</div></div>
+          <div class="tip-card anim-child" style="--d:.15s"><div class="tip-num">4</div><div class="tip-text"><strong>Teorema CAP:</strong> No puedes tener las tres: Consistencia, Disponibilidad y Tolerancia a particiones. Siempre se sacrifica una.</div></div>
+          <div class="tip-card anim-child" style="--d:.20s"><div class="tip-num">5</div><div class="tip-text"><strong>RPC funciona así:</strong> Cliente → stub → marshalling → red → servidor → unmarshalling → función → respuesta de vuelta.</div></div>
+          <div class="tip-card anim-child" style="--d:.25s"><div class="tip-num">6</div><div class="tip-text"><strong>TCP garantiza:</strong> entrega ordenada, sin duplicados, control de flujo y congestión. UDP no garantiza nada pero es más rápido.</div></div>
+          <div class="tip-card anim-child" style="--d:.30s"><div class="tip-num">7</div><div class="tip-text"><strong>Transparencia:</strong> El sistema oculta la distribución. Tipos: acceso, ubicación, replicación, migración y fallos.</div></div>
+          <div class="tip-card anim-child" style="--d:.35s"><div class="tip-num">8</div><div class="tip-text"><strong>Fallos parciales:</strong> Característica única de los sistemas distribuidos. Un nodo puede fallar sin que los demás lo noten.</div></div>
+          <div class="tip-card anim-child" style="--d:.40s"><div class="tip-num">9</div><div class="tip-text"><strong>Consenso (Raft/Paxos):</strong> Permiten acordar un valor entre nodos aunque algunos fallen. Base de bases de datos distribuidas.</div></div>
+          <div class="tip-card anim-child" style="--d:.45s"><div class="tip-num">10</div><div class="tip-text"><strong>Modelo Cliente-Servidor:</strong> El más común. Cliente inicia la comunicación; servidor escucha y responde. HTTP es el ejemplo más conocido.</div></div>
+          <div class="tip-card anim-child" style="--d:.50s"><div class="tip-num">11</div><div class="tip-text"><strong>MPI en HPC:</strong> Message Passing Interface para supercomputadoras. Operaciones: send, recv, broadcast, reduce, scatter/gather.</div></div>
+          <div class="tip-card anim-child" style="--d:.55s"><div class="tip-num">12</div><div class="tip-text"><strong>Capa de Presentación OSI:</strong> Donde ocurre serialización y cifrado. Protobuf, JSON y TLS operan en esta capa conceptualmente.</div></div>
+        </div>
+
+        <div class="page-nav-row">
+          <button class="page-nav-btn ghost" data-page="herramientas">← Código</button>
+          <button class="page-nav-btn accent" data-page="home">🏠 Ir al inicio</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer" id="siteFooter">
+    <p>Comunicación en <span>Sistemas Distribuidos</span> · Guía de estudio 2026</p>
+  </footer>
+
+  <script src="java.js"></script>
+</body>
+</html>
